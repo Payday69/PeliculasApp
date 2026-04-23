@@ -13,10 +13,25 @@ class PeliculaViewModel(private val repositorio: PeliculaRepositorio) : ViewMode
     val peliculas: State<List<Pelicula>> = _peliculas
 
     init {
-        cargarPeliculas()
+        actualizarLista()
     }
 
-    private fun cargarPeliculas() {
+    private fun actualizarLista() {
         _peliculas.value = repositorio.getPeliculas()
+    }
+
+    fun agregarPelicula(pelicula: Pelicula) {
+        repositorio.agregarPelicula(pelicula)
+        actualizarLista()
+    }
+
+    fun editarPelicula(pelicula: Pelicula) {
+        repositorio.editarPelicula(pelicula)
+        actualizarLista()
+    }
+
+    fun eliminarPelicula(id: Int) {
+        repositorio.eliminarPelicula(id)
+        actualizarLista()
     }
 }
